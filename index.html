@@ -69,7 +69,9 @@ button { font-family: inherit; }
 .hero .inner { position: relative; padding-bottom: 96px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .hero .sub { margin: 18px 0 28px; font-size: 18px; color: #ddd; }
 .hero .strips { -webkit-mask-image: linear-gradient(transparent 55%, #000 92%); mask-image: linear-gradient(transparent 55%, #000 92%); }
-.hero .photo { background-size: cover; background-position: 50% 18%; opacity: 0; transition: opacity .6s; }
+.hero .photo { background-size: min(100%, 1364px) auto; background-repeat: no-repeat; background-position: 50% 18%; opacity: 0; transition: opacity .6s; }
+@media (min-width: 1365px) { .hero .photo { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); } }
+@media (max-width: 800px) { .hero .photo { background-size: cover; } }
 .about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
 .portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray-bg); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
@@ -247,9 +249,9 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
   <div class="wrap">
     <ul>
       <li><a href="#home" data-route="home"><b>/</b>Home</a></li>
-      <li><a href="#transactions" data-route="transactions"><b>/</b>Career</a></li>
-      <li><a href="#hobbies" data-route="hobbies"><b>/</b>Hobbies</a></li>
-      <li><a href="#home" data-route="home" data-scroll="contact"><b>/</b>Contact</a></li>
+      <li><a href="#career" data-route="career"><b>/</b>Career</a></li>
+      <li><a href="#about" data-route="about"><b>/</b>About</a></li>
+      <li><a href="#contact" data-route="contact"><b>/</b>Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -263,8 +265,7 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
     <div class="strips" aria-hidden="true"></div>
     <div class="wrap inner" style="width:100%">
       <h1>Apolinaire Brown</h1>
-      <p class="sub">Strategy, M&amp;A and technology. Madrid.</p>
-      <a class="btn" href="#transactions" data-route="transactions"><span class="ar">&rarr;</span><span class="roll"><span>See my transactions</span><span>See my transactions</span></span></a>
+      <a class="btn" style="margin-top:28px" href="#career" data-route="career"><span class="ar">&rarr;</span><span class="roll"><span>See my career and deals</span><span>See my career and deals</span></span></a>
       <div class="stars" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span></div>
     </div>
     <div class="cue">Scroll down <span>+</span></div>
@@ -289,46 +290,19 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
     </div>
   </section>
 
-  <section class="s light" id="statement">
-    <div class="wrap">
-      <div class="about">
-        <div>
-          <p class="statement" id="statement-text">I help sports, music and entertainment companies buy, structure and integrate the businesses that make them bigger.</p>
-          <a class="btn dark" href="#transactions" data-route="transactions"><span class="ar">&rarr;</span><span class="roll"><span>View transaction history</span><span>View transaction history</span></span></a>
-        </div>
-        <figure class="portrait"><img src="img/about.jpg" alt="Apolinaire Brown in a dark suit beside an olive tree" loading="lazy"></figure>
-      </div>
-      <div class="bento">
-        <div class="tile blk w2 h2r"><b>19</b><span>transactions executed across sports, music and entertainment</span></div>
-        <div class="tile"><b>5</b><span>years in corporate development</span></div>
-        <div class="tile pk"><b id="n-listed">12</b><span>announced deals listed with press coverage</span></div>
-        <div class="tile w2"><b>2</b><span>firms: Citi's Financial Sponsors Group and Wasserman</span></div>
-      </div>
-    </div>
-  </section>
 
   <section class="s gray" id="featured">
     <div class="wrap">
       <div class="head">
         <h2><span class="dim">Recent</span> transactions</h2>
-        <a class="btn dark" href="#transactions" data-route="transactions"><span class="ar">&rarr;</span><span class="roll"><span>View career and deals</span><span>View career and deals</span></span></a>
+        <a class="btn dark" href="#career" data-route="career"><span class="ar">&rarr;</span><span class="roll"><span>View career and deals</span><span>View career and deals</span></span></a>
       </div>
       <div class="feat" id="feat"></div>
     </div>
   </section>
 
-  <section class="s light" id="faq">
-    <div class="wrap">
-      <div class="head"><h2><span class="dim">Common</span> questions</h2></div>
-      <div class="faq" id="faqlist">
-        <div class="q"><button type="button" aria-expanded="false"><span>What kinds of deals have you worked on?</span><span class="pm">+</span></button><div class="a">Mostly tuck-in and platform acquisitions of agencies and live event businesses in sports, music and entertainment, plus minority investments. The Transactions page links press coverage for each one.</div></div>
-        <div class="q"><button type="button" aria-expanded="false"><span>Where do the deal details come from?</span><span class="pm">+</span></button><div class="a">Every transaction is linked to a published news article or company announcement. Financial terms are shown only when they were made public.</div></div>
-        <div class="q"><button type="button" aria-expanded="false"><span>What are you looking for next?</span><span class="pm">+</span></button><div class="a">Roles in AI strategy, transformation and operating work where finance and technology meet, following my master's at IE in Madrid.</div></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="cta dark" id="contact">
+  <section class="cta dark">
     <div class="wrap">
       <h2>Let's talk strategy, deals and technology.</h2>
       <div class="acts" id="ctaacts"></div>
@@ -337,7 +311,7 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
 </main>
 
 <!-- TRANSACTIONS -->
-<main class="view" id="view-transactions">
+<main class="view" id="view-career">
   <section class="tx-hero dark" style="padding-bottom:40px">
     <div class="wrap">
       <div class="tag">[Career and Transactions]</div>
@@ -356,15 +330,32 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
 </main>
 
 <!-- HOBBIES -->
-<main class="view" id="view-hobbies">
+<main class="view" id="view-about">
   <section class="tx-hero dark">
     <div class="wrap hb-grid">
       <div>
-        <div class="tag">[Hobbies]</div>
-        <h1>Outside of work.</h1>
-        <p>Sport, training, health and a camera. The things that keep me sharp for the work.</p>
+        <div class="tag">[About]</div>
+        <h1>A bit about me.</h1>
+        <p>Strategy and M&amp;A by day. Sport, training, health and a camera the rest of the time.</p>
       </div>
       <figure class="hb-photo"><img src="img/outdoors.jpg" alt="Apolinaire Brown smiling in front of a mountain valley"></figure>
+    </div>
+  </section>
+  <section class="s light" id="statement">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <p class="statement" id="statement-text">I help sports, music and entertainment companies buy, structure and integrate the businesses that make them bigger.</p>
+          <a class="btn dark" href="#career" data-route="career"><span class="ar">&rarr;</span><span class="roll"><span>See my career and deals</span><span>See my career and deals</span></span></a>
+        </div>
+        <figure class="portrait"><img src="img/about.jpg" alt="Apolinaire Brown in a dark suit beside an olive tree" loading="lazy"></figure>
+      </div>
+      <div class="bento">
+        <div class="tile blk w2 h2r"><b>15 of 26</b><span>acquisitions closed since 2021 that I led, with the other 11 supported</span></div>
+        <div class="tile"><b>5</b><span>years in corporate development</span></div>
+        <div class="tile pk"><b id="n-listed">12</b><span>announced deals listed with press coverage</span></div>
+        <div class="tile w2"><b>2</b><span>firms: Citi's Financial Sponsors Group and Wasserman</span></div>
+      </div>
     </div>
   </section>
   <section class="s gray">
@@ -379,10 +370,32 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
       <div class="gal" id="gal"></div>
     </div>
   </section>
+  <section class="s light" id="faq">
+    <div class="wrap">
+      <div class="head"><h2><span class="dim">Common</span> questions</h2></div>
+      <div class="faq" id="faqlist">
+        <div class="q"><button type="button" aria-expanded="false"><span>What kinds of deals have you worked on?</span><span class="pm">+</span></button><div class="a">Mostly tuck-in and platform acquisitions of agencies and live event businesses in sports, music and entertainment, plus minority investments. The Transactions page links press coverage for each one.</div></div>
+        <div class="q"><button type="button" aria-expanded="false"><span>Where do the deal details come from?</span><span class="pm">+</span></button><div class="a">Every transaction is linked to a published news article or company announcement. Financial terms are shown only when they were made public.</div></div>
+        <div class="q"><button type="button" aria-expanded="false"><span>What are you looking for next?</span><span class="pm">+</span></button><div class="a">Roles in AI strategy, transformation and operating work where finance and technology meet, following my master's at IE in Madrid.</div></div>
+      </div>
+    </div>
+  </section>
   <section class="cta dark">
     <div class="wrap">
       <h2>Always up for a good conversation.</h2>
       <div class="acts" id="ctaacts3"></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="view" id="view-contact">
+  <section class="tx-hero dark" style="min-height:70vh">
+    <div class="wrap">
+      <div class="tag">[Contact]</div>
+      <h1>Let's talk.</h1>
+      <p>Open to conversations about AI strategy, transformation and operating roles where finance and technology meet. The quickest way to reach me is email or LinkedIn.</p>
+      <div class="acts" id="ctaacts4" style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap"></div>
     </div>
   </section>
 </main>
@@ -392,9 +405,9 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
     <div class="fgrid">
       <ul class="fnav">
         <li><a href="#home" data-route="home"><b>/</b>Home</a></li>
-        <li><a href="#transactions" data-route="transactions"><b>/</b>Career</a></li>
-      <li><a href="#hobbies" data-route="hobbies"><b>/</b>Hobbies</a></li>
-        <li><a href="#home" data-route="home" data-scroll="contact"><b>/</b>Contact</a></li>
+      <li><a href="#career" data-route="career"><b>/</b>Career</a></li>
+      <li><a href="#about" data-route="about"><b>/</b>About</a></li>
+      <li><a href="#contact" data-route="contact"><b>/</b>Contact</a></li>
       </ul>
       <div class="contact-links" id="flinks"></div>
     </div>
@@ -458,6 +471,7 @@ function contactButtons(box){
 contactButtons(document.getElementById("ctaacts"));
 contactButtons(document.getElementById("ctaacts2"));
 contactButtons(document.getElementById("ctaacts3"));
+contactButtons(document.getElementById("ctaacts4"));
 
 // hobbies. Add an image path to any hobby, or add photos to PHOTOS, and they appear.
 var HOBBIES = [
@@ -572,9 +586,9 @@ var body=document.body;
 function setMenu(o){ body.classList.toggle("menu-open",o); document.getElementById("burger").setAttribute("aria-expanded",o); }
 document.getElementById("burger").addEventListener("click",function(){ setMenu(!body.classList.contains("menu-open")); });
 function show(route){
-  ["home","transactions","hobbies"].forEach(function(r){ document.getElementById("view-"+r).classList.toggle("show", r===route); });
+  ["home","career","about","contact"].forEach(function(r){ document.getElementById("view-"+r).classList.toggle("show", r===route); });
 }
-function currentRoute(){ var h=location.hash.replace("#",""); return (h==="transactions"||h==="hobbies") ? h : "home"; }
+function currentRoute(){ var h=location.hash.replace("#",""); var m={transactions:"career",hobbies:"about"}; h=m[h]||h; return (h==="career"||h==="about"||h==="contact") ? h : "home"; }
 window.addEventListener("hashchange",function(){ show(currentRoute()); window.scrollTo(0,0); });
 document.querySelectorAll("[data-route]").forEach(function(a){
   a.addEventListener("click",function(e){
