@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apolinaire Brown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: Brandigo-style editorial rhythm. Black and light sections alternate, serif hero, tight grotesk headings, slash nav. */
+:root {
+  --black: #000000;
+  --card: #1b1b1b;
+  --white: #ffffff;
+  --gray-bg: #f5f5f5;
+  --muted: #666666;
+  --line-dark: rgba(255,255,255,.12);
+  --line-light: rgba(0,0,0,.12);
+  --pink: #f8286a;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --head: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--body); font-weight: 500; font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.wrap { max-width: 1286px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 80px; }
+.nav::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,0)); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); pointer-events: none; }
+.nav .wrap { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: var(--head); font-weight: 400; font-size: 24px; letter-spacing: -.04em; text-decoration: none; }
+.logo i { display: inline-block; width: 7px; height: 7px; background: var(--pink); border-radius: 50%; margin-left: 3px; }
+.burger { background: none; border: 0; color: inherit; width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; cursor: pointer; }
+.burger span { display: block; width: 26px; height: 2px; background: #fff; transition: transform .25s; }
+.menu-open .burger span:first-child { transform: translateY(4.5px) rotate(45deg); }
+.menu-open .burger span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 40; background: var(--black); display: none; align-items: center; }
+.menu-open .menu { display: flex; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu li a { display: block; font-family: var(--head); font-weight: 500; font-size: clamp(40px, 8vw, 84px); letter-spacing: -.05em; line-height: 1.05; text-decoration: none; color: #888; padding: 4px 0; }
+.menu li a:hover { color: #fff; }
+.menu li a b { color: var(--pink); font-weight: 500; margin-right: 12px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 12px; background: var(--white); color: #111; text-decoration: none; border: 0; border-radius: 4px; padding: 2px 14px 2px 2px; cursor: pointer; font-size: 14px; font-weight: 600; height: 40px; }
+.btn .ar { width: 36px; height: 36px; background: #000; border-radius: 2px; display: grid; place-content: center; color: #fff; }
+.btn .roll { display: block; height: 20px; overflow: hidden; line-height: 20px; }
+.btn .roll span { display: block; transition: transform .3s; }
+.btn:hover .roll span { transform: translateY(-20px); }
+.btn.dark { background: #000; color: #fff; }
+.btn.dark .ar { background: #fff; color: #000; }
+
+/* hero */
+.hero { position: relative; min-height: 760px; height: 100vh; max-height: 900px; overflow: hidden; background: #0a0a0a; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero .bg { position: absolute; inset: 0; background:
+  radial-gradient(60% 70% at 78% 30%, rgba(248,40,106,.35), transparent 60%),
+  radial-gradient(50% 60% at 20% 80%, rgba(70,90,255,.28), transparent 60%),
+  #0a0a0a; }
+.hero .strips { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(14, 1fr); }
+.hero .strips i { backdrop-filter: blur(calc(var(--n) * 2.2px)); border-right: 1px solid rgba(255,255,255,.03); }
+.hero .inner { position: relative; padding-bottom: 96px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero .sub { margin: 18px 0 28px; font-size: 18px; color: #ddd; }
+.hero .strips { -webkit-mask-image: linear-gradient(transparent 55%, #000 92%); mask-image: linear-gradient(transparent 55%, #000 92%); }
+.hero .photo { background-size: cover; background-position: 50% 18%; opacity: 0; transition: opacity .6s; }
+.about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+.portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray-bg); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+@media (max-width: 800px) { .about { grid-template-columns: 1fr; gap: 40px; } .portrait { max-height: 480px; aspect-ratio: 1 / 1; } }
+.hero .photo.on { opacity: 1; }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.05) 35%, rgba(0,0,0,.2) 55%, rgba(0,0,0,.82)); }
+.tag { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #ccc; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(60px, 12vw, 168px); line-height: .92; letter-spacing: -.04em; margin: 14px 0 0; }
+.tx-hero h1 { font-size: clamp(54px, 9vw, 120px); line-height: .96; max-width: 12ch; }
+.hero .side { position: absolute; right: 32px; top: 140px; max-width: 320px; font-size: 16px; color: #ddd; }
+.hero .side .btn { margin-top: 20px; }
+.cue { position: absolute; left: 50%; transform: translateX(-50%); bottom: 32px; font-size: 12px; font-weight: 600; display: flex; gap: 8px; align-items: center; color: #ccc; }
+.stars { display: flex; gap: 14px; margin-top: 44px; color: #fff; font-size: 14px; }
+.stars span:nth-child(1){opacity:1}.stars span:nth-child(2){opacity:.8}.stars span:nth-child(3){opacity:.6}.stars span:nth-child(4){opacity:.4}.stars span:nth-child(5){opacity:.25}
+@media (max-width: 800px) {
+  .hero { height: auto; min-height: 680px; padding-top: 220px; }
+  .hero .side { right: auto; left: 20px; top: 110px; max-width: 80%; }
+  .cue { display: none; }
+}
+
+/* sections */
+section.s { padding: 100px 0; }
+.light { background: var(--white); color: #000; }
+.gray { background: var(--gray-bg); color: #000; }
+.dark { background: var(--black); color: #fff; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 56px; }
+h2 { font-family: var(--head); font-weight: 500; font-size: clamp(36px, 5.2vw, 54px); line-height: 1.1; letter-spacing: -.05em; margin: 0; max-width: 14ch; }
+h2 .dim { color: #888; }
+.dark h2 .dim { color: #777; }
+.head p { margin: 0 0 6px; max-width: 320px; color: var(--muted); }
+.dark .head p { color: #aaa; }
+
+/* services */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cards .col2 { margin-top: 96px; }
+.cards .col { display: grid; gap: 24px; align-content: start; }
+.svc { background: var(--card); padding: 32px; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-dark); }
+.svc .n { font-family: var(--serif); font-size: 84px; line-height: .8; letter-spacing: -.04em; color: #fff; }
+.svc h3 { font-family: var(--head); font-weight: 500; font-size: 32px; letter-spacing: -.04em; line-height: 1; margin: 0 0 10px; }
+.svc p { margin: 0; color: #aaa; max-width: 36ch; }
+@media (max-width: 800px) { .cards { grid-template-columns: 1fr; } .cards .col2 { margin-top: 0; } }
+
+/* statement */
+.statement { font-family: var(--head); font-weight: 500; font-size: clamp(30px, 4.6vw, 54px); line-height: 1.12; letter-spacing: -.05em; max-width: 21ch; margin: 0 0 32px; }
+.statement .w { color: #b8b8b8; transition: color .2s; }
+.statement .w.on { color: #000; }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px; margin-top: 72px; }
+.tile { background: var(--gray-bg); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.tile b { font-family: var(--serif); font-weight: 400; font-size: 88px; line-height: .85; letter-spacing: -.04em; }
+.tile span { font-size: 14px; color: var(--muted); }
+.tile.blk { background: #000; color: #fff; } .tile.blk span { color: #aaa; }
+.tile.pk { background: var(--pink); color: #fff; } .tile.pk span { color: rgba(255,255,255,.85); }
+.tile.w2 { grid-column: span 2; }
+.tile.h2r { grid-row: span 2; }
+@media (max-width: 800px) { .bento { grid-template-columns: 1fr 1fr; } .tile.w2 { grid-column: span 2; } .tile b { font-size: 64px; } }
+
+/* featured transactions */
+.feat { display: grid; gap: 0; border-top: 1px solid #000; }
+.frow { display: grid; grid-template-columns: 120px 1.2fr 1.6fr auto; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line-light); text-decoration: none; }
+.frow:hover .ft { text-decoration: underline; text-underline-offset: 6px; }
+.fd { font-size: 13px; color: var(--muted); }
+.ft { font-family: var(--head); font-weight: 500; font-size: 32px; letter-spacing: -.04em; line-height: 1; }
+.fx { color: #444; font-size: 15px; }
+.ty { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+@media (max-width: 800px) { .frow { grid-template-columns: 1fr; gap: 6px; } }
+
+/* timeline (year tabs, copy card, photo) */
+.tlv .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.tlv .tabs::-webkit-scrollbar { display: none; }
+.tlv .tab { flex: 1 0 72px; background: none; border: 0; color: #9a9a9a; font: inherit; font-size: 15px; text-align: left; cursor: pointer; padding: 0 0 14px; position: relative; transition: color .3s; }
+.tlv .tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #2e2e2e; }
+.tlv .tab::before { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; z-index: 1; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.tlv .tab:hover { color: #fff; }
+.tlv .tab[aria-selected="true"] { color: #fff; font-weight: 600; }
+.tlv .tab[aria-selected="true"]::before { transform: scaleX(1); }
+.tlv .stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 48px; align-items: start; }
+.tlv .copy { position: relative; min-height: 420px; }
+.tlv .panel { position: absolute; inset: 0 auto auto 0; width: 100%; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .6s ease, transform .6s ease; }
+.tlv .panel.active { opacity: 1; transform: none; pointer-events: auto; position: relative; }
+.tlv .year { font-family: var(--serif); font-weight: 400; font-size: clamp(72px, 10vw, 128px); letter-spacing: -.04em; line-height: .95; }
+.tlv .panel h3 { font-family: var(--head); font-weight: 500; font-size: 28px; letter-spacing: -.04em; margin: 18px 0 0; line-height: 1.05; }
+.tlv .tcard { background: var(--card); border-radius: 20px; padding: 28px; margin: 28px 0 0; display: grid; gap: 22px; }
+.tlv .row { display: grid; grid-template-columns: 96px 1fr; gap: 16px; }
+.tlv .row dt { font-size: 14px; color: #9a9a9a; }
+.tlv .row dd { margin: 0; line-height: 1.5; color: #d6d6d6; }
+.tlv .row dd strong { color: #fff; font-weight: 600; }
+.tlv .row dd .nm { display: block; margin-bottom: 2px; }
+.tlv .rd { display: inline-block; margin-left: 4px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); white-space: nowrap; }
+.tlv .rd:hover { border-color: var(--pink); color: var(--pink); }
+.tlv .mine { display: block; margin-top: 6px; font-size: 13px; color: #9a9a9a; }
+.tlv .photos { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--card); }
+.tlv .photos > * { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.tlv .photos img { object-fit: cover; }
+.tlv .photos .active { opacity: 1; }
+.tlv .gfx { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #1b1b1b, #0d0d0d); }
+.tlv .gfx .gy { font-family: var(--serif); font-size: clamp(96px, 16vw, 220px); line-height: .8; letter-spacing: -.04em; color: rgba(255,255,255,.1); }
+.tlv .gfx ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tlv .gfx li { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.02em; }
+.tlv .gfx li small { font-family: var(--body); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #9a9a9a; margin-left: 10px; }
+.tlv .gfx.soon li { color: #777; }
+.tlv .gfx.lg { justify-content: flex-start; gap: 24px; }
+.tlv .gfx.lg .gy { font-size: clamp(64px, 9vw, 120px); }
+.tx-hero .roles { max-width: 640px; margin-top: 14px; color: #9a9a9a; font-size: 16px; line-height: 1.55; }
+.lgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; align-content: start; }
+.lt { aspect-ratio: 16 / 10; border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lt img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1) brightness(0) invert(1); opacity: .85; }
+.lt span { font-family: var(--serif); font-size: 22px; line-height: 1.05; text-align: center; color: #e6e6e6; letter-spacing: -.01em; }
+@media (max-width: 860px) {
+  .tlv .stage { grid-template-columns: 1fr; gap: 28px; }
+  .tlv .photos { order: -1; }
+  .tlv .copy { min-height: 0; }
+  .tlv .row { grid-template-columns: 84px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .tlv .panel, .tlv .photos > *, .tlv .tab::before { transition: none; } }
+
+/* faq */
+.faq { border-top: 1px solid #000; max-width: 900px; }
+.q { border-bottom: 1px solid var(--line-light); }
+.q button { width: 100%; background: none; border: 0; text-align: left; padding: 24px 0; display: flex; justify-content: space-between; gap: 20px; font-family: var(--head); font-weight: 500; font-size: 24px; letter-spacing: -.03em; cursor: pointer; color: #000; }
+.q .a { display: none; padding: 0 0 24px; color: #444; max-width: 62ch; }
+.q.open .a { display: block; }
+.q .pm { font-family: var(--body); font-size: 24px; }
+
+/* cta + footer */
+.cta { padding: 140px 0; position: relative; overflow: hidden; }
+.cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 80% at 85% 100%, rgba(248,40,106,.35), transparent 65%); }
+.cta .wrap { position: relative; }
+.cta h2 { font-size: clamp(40px, 6.4vw, 84px); max-width: 15ch; margin-bottom: 36px; }
+.cta .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+footer { background: var(--black); color: #fff; border-top: 1px solid var(--line-dark); padding: 72px 0 32px; }
+.fgrid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.fnav { list-style: none; margin: 0; padding: 0; font-family: var(--head); font-size: 28px; letter-spacing: -.04em; }
+.fnav a { text-decoration: none; color: #aaa; } .fnav a:hover { color: #fff; }
+.fnav b { color: var(--pink); font-weight: 500; margin-right: 8px; }
+.legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line-dark); font-size: 13px; color: #888; }
+.contact-links { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.contact-links a { text-decoration: none; border-bottom: 1px solid #444; width: fit-content; }
+.contact-links a:hover { border-color: var(--pink); color: var(--pink); }
+
+/* transactions page */
+.tx-hero { padding: 180px 0 72px; position: relative; overflow: hidden; }
+.tx-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 90% at 85% 10%, rgba(248,40,106,.3), transparent 65%), radial-gradient(40% 70% at 10% 100%, rgba(70,90,255,.22), transparent 65%); }
+.tx-hero .wrap { position: relative; }
+.tx-hero h1 { max-width: 12ch; }
+.tx-hero p { max-width: 520px; color: #bbb; margin: 24px 0 0; }
+/* hobbies page */
+.hb-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: end; }
+.hb-grid p { max-width: 460px; }
+.hb-photo { margin: 0; aspect-ratio: 4 / 5; max-height: 560px; overflow: hidden; background: var(--card); }
+.hb-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.hcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.hcard { background: #fff; border: 1px solid var(--line-light); display: flex; flex-direction: column; }
+.hcard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.hcard .hb { padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
+.hcard .hn { font-family: var(--serif); font-size: 64px; line-height: .8; letter-spacing: -.04em; }
+.hcard h3 { font-family: var(--head); font-weight: 500; font-size: 30px; letter-spacing: -.04em; line-height: 1; margin: auto 0 0; }
+.hcard p { margin: 0; color: #444; }
+.gal { columns: 3 260px; column-gap: 16px; }
+.gal img { width: 100%; display: block; margin: 0 0 16px; break-inside: avoid; }
+@media (max-width: 800px) { .hb-grid { grid-template-columns: 1fr; gap: 36px; } .hb-photo { aspect-ratio: 1 / 1; } }
+.view { display: none; } .view.show { display: block; }
+.empty { padding: 40px 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn .roll span { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" data-route="home">apolinaire<i></i></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="#home" data-route="home"><b>/</b>Home</a></li>
+      <li><a href="#transactions" data-route="transactions"><b>/</b>Career</a></li>
+      <li><a href="#hobbies" data-route="hobbies"><b>/</b>Hobbies</a></li>
+      <li><a href="#home" data-route="home" data-scroll="contact"><b>/</b>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HOME -->
+<main class="view show" id="view-home">
+  <section class="hero">
+    <div class="bg"></div>
+    <div class="bg photo" id="photo" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="strips" aria-hidden="true"></div>
+    <div class="wrap inner" style="width:100%">
+      <h1>Apolinaire Brown</h1>
+      <p class="sub">Strategy, M&amp;A and technology. Madrid.</p>
+      <a class="btn" href="#transactions" data-route="transactions"><span class="ar">&rarr;</span><span class="roll"><span>See my transactions</span><span>See my transactions</span></span></a>
+      <div class="stars" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span></div>
+    </div>
+    <div class="cue">Scroll down <span>+</span></div>
+  </section>
+
+  <section class="s dark" id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2><span class="dim">What</span> I do?</h2>
+        <div><p>Five years on the buy side of sports, music and entertainment M&amp;A, across the full deal cycle.</p></div>
+      </div>
+      <div class="cards">
+        <div class="col">
+          <article class="svc"><div class="n">01</div><div><h3>Sourcing and screening</h3><p>Building target lists, running first-look analysis and shaping which deals earn senior attention.</p></div></article>
+          <article class="svc"><div class="n">03</div><div><h3>Structuring and negotiation</h3><p>Earnouts, true-ups and consideration design that keep sellers motivated and buyers protected.</p></div></article>
+        </div>
+        <div class="col col2">
+          <article class="svc"><div class="n">02</div><div><h3>Valuation and modeling</h3><p>Normalized earnings, scenario analysis and retention curves that hold up under diligence.</p></div></article>
+          <article class="svc"><div class="n">04</div><div><h3>Diligence to integration</h3><p>Coordinating legal, finance and leadership from LOI through signing, closing and onboarding.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s light" id="statement">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <p class="statement" id="statement-text">I help sports, music and entertainment companies buy, structure and integrate the businesses that make them bigger.</p>
+          <a class="btn dark" href="#transactions" data-route="transactions"><span class="ar">&rarr;</span><span class="roll"><span>View transaction history</span><span>View transaction history</span></span></a>
+        </div>
+        <figure class="portrait"><img src="img/about.jpg" alt="Apolinaire Brown in a dark suit beside an olive tree" loading="lazy"></figure>
+      </div>
+      <div class="bento">
+        <div class="tile blk w2 h2r"><b>19</b><span>transactions executed across sports, music and entertainment</span></div>
+        <div class="tile"><b>5</b><span>years in corporate development</span></div>
+        <div class="tile pk"><b id="n-listed">12</b><span>announced deals listed with press coverage</span></div>
+        <div class="tile w2"><b>2</b><span>firms: Citi's Financial Sponsors Group and Wasserman</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s gray" id="featured">
+    <div class="wrap">
+      <div class="head">
+        <h2><span class="dim">Recent</span> transactions</h2>
+        <a class="btn dark" href="#transactions" data-route="transactions"><span class="ar">&rarr;</span><span class="roll"><span>View career and deals</span><span>View career and deals</span></span></a>
+      </div>
+      <div class="feat" id="feat"></div>
+    </div>
+  </section>
+
+  <section class="s light" id="faq">
+    <div class="wrap">
+      <div class="head"><h2><span class="dim">Common</span> questions</h2></div>
+      <div class="faq" id="faqlist">
+        <div class="q"><button type="button" aria-expanded="false"><span>What kinds of deals have you worked on?</span><span class="pm">+</span></button><div class="a">Mostly tuck-in and platform acquisitions of agencies and live event businesses in sports, music and entertainment, plus minority investments. The Transactions page links press coverage for each one.</div></div>
+        <div class="q"><button type="button" aria-expanded="false"><span>Where do the deal details come from?</span><span class="pm">+</span></button><div class="a">Every transaction is linked to a published news article or company announcement. Financial terms are shown only when they were made public.</div></div>
+        <div class="q"><button type="button" aria-expanded="false"><span>What are you looking for next?</span><span class="pm">+</span></button><div class="a">Roles in AI strategy, transformation and operating work where finance and technology meet, following my master's at IE in Madrid.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta dark" id="contact">
+    <div class="wrap">
+      <h2>Let's talk strategy, deals and technology.</h2>
+      <div class="acts" id="ctaacts"></div>
+    </div>
+  </section>
+</main>
+
+<!-- TRANSACTIONS -->
+<main class="view" id="view-transactions">
+  <section class="tx-hero dark" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="tag">[Career and Transactions]</div>
+      <h1>Career and deals, year by year.</h1>
+      <p>From Cornell and Citi to Wasserman and IE. I have led 15 of the 26 acquisitions closed since 2021 and supported the other 11. The deals below are the ones I led from start to finish, each linked to its press coverage.</p>
+      <p class="roles">Senior Analyst from September 2021, Manager from January 2023 when I began leading deal workstreams, and Senior Manager from January 2025, pitching sellers on joining and working more on sourcing.</p>
+    </div>
+  </section>
+  <section class="s dark" style="padding-top:24px"><div class="wrap"><div class="tlv" id="tl-tx"></div></div></section>
+  <section class="cta dark">
+    <div class="wrap">
+      <h2>Have a deal in mind?</h2>
+      <div class="acts" id="ctaacts2"></div>
+    </div>
+  </section>
+</main>
+
+<!-- HOBBIES -->
+<main class="view" id="view-hobbies">
+  <section class="tx-hero dark">
+    <div class="wrap hb-grid">
+      <div>
+        <div class="tag">[Hobbies]</div>
+        <h1>Outside of work.</h1>
+        <p>Sport, training, health and a camera. The things that keep me sharp for the work.</p>
+      </div>
+      <figure class="hb-photo"><img src="img/outdoors.jpg" alt="Apolinaire Brown smiling in front of a mountain valley"></figure>
+    </div>
+  </section>
+  <section class="s gray">
+    <div class="wrap">
+      <div class="head"><h2><span class="dim">What I'm</span> into</h2></div>
+      <div class="hcards" id="hcards"></div>
+    </div>
+  </section>
+  <section class="s light" id="gallery" hidden>
+    <div class="wrap">
+      <div class="head"><h2><span class="dim">A few</span> photos</h2></div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+  <section class="cta dark">
+    <div class="wrap">
+      <h2>Always up for a good conversation.</h2>
+      <div class="acts" id="ctaacts3"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <ul class="fnav">
+        <li><a href="#home" data-route="home"><b>/</b>Home</a></li>
+        <li><a href="#transactions" data-route="transactions"><b>/</b>Career</a></li>
+      <li><a href="#hobbies" data-route="hobbies"><b>/</b>Hobbies</a></li>
+        <li><a href="#home" data-route="home" data-scroll="contact"><b>/</b>Contact</a></li>
+      </ul>
+      <div class="contact-links" id="flinks"></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 Apolinaire Brown</span><span>Madrid, Spain. Press links open the original publishers.</span></div>
+  </div>
+</footer>
+
+<script>
+// Add your details. Empty values are hidden.
+var CONTACT = { email: "apolinaire.brown@gmail.com", linkedin: "https://www.linkedin.com/in/apolinaire-brown" };
+
+// Transactions. Each links a published article. "mine" is context in my own words.
+var TX = [
+  { id:"outreach", name:"Outreach Talent Group", date:"2026-10", label:"Oct 2026", firm:"Wasserman", kind:"Acquisition", sector:"Creators", desc:"London-based creator agency representing talent across sport, fitness, beauty and lifestyle.", src:"Inside World Football", url:"https://www.insideworldfootball.com/2026/10/08/sports-agency-the-team-purchases-outreach-talent-group/", mine:"Part of the deal team on the buy side, working through valuation, structure and SPA negotiation." },
+  { id:"provisions", name:"Provisions Golf", date:"2026-05", label:"May 2026", firm:"Wasserman", kind:"Acquisition", sector:"Creators", desc:"Golf creator agency representing Grant Horvat and the Bryan Bros.", src:"THE·TEAM", url:"https://the.team/news/the%C2%B7team-acquires-provisions-golf/", mine:"Modeled the earnout and overhead allocation and tracked key dates through to close." },
+  { id:"pis", name:"People in Sport (football division)", date:"2026-02", label:"Feb 2026", firm:"Wasserman", kind:"Acquisition", sector:"Football", desc:"Danish football representation business, extending Wasserman's reach in Scandinavia.", src:"Sponsorship.org", url:"https://sponsorship.org/wasserman-acquires-people-in-sports-football-talent-representation-business/", mine:"" },
+  { id:"sportplus", name:"SportPlus", date:"2025-05", label:"May 2025", firm:"Wasserman", kind:"Acquisition", sector:"Football", desc:"Belgian football agency whose co-founders joined as Senior Vice Presidents, International Football.", src:"THE·TEAM", url:"https://the.team/news/the-team-acquires-sportplus/", mine:"" },
+  { id:"ko", name:"KO Sports", date:"2025-04", label:"Apr 2025", firm:"Wasserman", kind:"Acquisition", sector:"Hockey", desc:"Denver-based hockey agency founded in 1992, folded into Wasserman Hockey.", src:"Wasserman", url:"https://teamwass.com/news/wasserman-hockey-continues-global-expansion-with-ko-sports", mine:"Led the process end to end under time pressure after a key person departed." },
+  { id:"bluemedia", name:"Bluemedia", date:"2025-03", label:"Mar 2025", firm:"Wasserman", kind:"Acquisition", sector:"Live events", desc:"Branding, signage and live event production business that joined Wasserman Live.", src:"Sportcal", url:"https://www.sportcal.com/news/wasserman-bolsters-live-event-business-with-bluemedia-acquisition/", mine:"" },
+  { id:"ifm", name:"International Football Management", date:"2024-09", label:"Sep 2024", firm:"Wasserman", kind:"Acquisition", sector:"Football", desc:"Swiss soccer agency, part of Wasserman's expansion in European football.", src:"Axios Pro", url:"https://www.axios.com/pro/media-deals/2024/09/10/wasserman-international-football-management-deal", mine:"" },
+  { id:"longhaul", name:"Long Haul Management", date:"2024-09", label:"Sep 2024", firm:"Wasserman", kind:"Acquisition", sector:"Creators", desc:"Creator management firm whose founder became SVP of Creators and whose roster joined Wasserman Creators.", src:"TheWrap", url:"https://thewrap.com/wasserman-long-haul-management-acquisition-dan-levitt", mine:"" },
+  { id:"csm", name:"CSM Sport & Entertainment", date:"2023-10", label:"Oct 2023", firm:"Wasserman", kind:"Acquisition", sector:"Brands and live", desc:"Global sports marketing group that gave Wasserman a far larger European presence and a rights business.", src:"Sportcal", url:"https://www.sportcal.com/news/wasserman-confirms-purchase-of-csm-agency/", mine:"Built valuation analyses, normalized margins across geographies and pressure-tested which synergies were real." },
+  { id:"brillstein", name:"Brillstein Entertainment Partners", date:"2023-09", label:"Sep 2023", firm:"Wasserman", kind:"Acquisition", sector:"Entertainment", desc:"Hollywood management and production firm that launched Wasserman's entertainment vertical.", src:"Axios", url:"https://www.axios.com/2023/09/18/wasserman-acquires-brillstein-to-gain-a-deeper-hollywood-foothold", mine:"Led valuation modeling and diligence workstreams, and supported negotiations with the firm's managers one by one." },
+  { id:"squadra", name:"Squadra Sports Management", date:"2023-06", label:"Jun 2023", firm:"Wasserman", kind:"Acquisition", sector:"Cycling", desc:"Belgian cycling agency, rebranded as Wasserman Cycling.", src:"Sportcal", url:"https://www.sportcal.com/?p=71320", mine:"" },
+  { id:"medline", name:"Medline Industries", date:"2021-06", label:"Jun 2021", firm:"Citi", kind:"Citi", sector:"Healthcare LBO", desc:"Blackstone, Carlyle and Hellman & Friedman agreed to buy a majority stake in the medical supplies maker, one of the largest leveraged buyouts on record.", src:"Healthcare Dive", url:"https://www.healthcaredive.com/news/private-equity-group-buys-medical-supply-giant-medline-for-34b-in-biggest/601358/", mine:"Lead analyst for Citi on the syndicate financing, building the DCF, LBO and precedent-transaction models." }
+];
+
+function el(t, c, h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+// hero portrait: shows portrait.jpg if the file is published beside this page
+(function(){ var im=new Image(); im.onload=function(){ var p=document.getElementById("photo"); p.style.backgroundImage='url("img/hero.jpg")'; p.classList.add("on"); }; im.src="img/hero.jpg"; })();
+
+// hero blur strips
+(function(){ var s=document.querySelector(".strips"); for(var i=0;i<14;i++){ var d=document.createElement("i"); d.style.setProperty("--n", (i%5)+1); s.appendChild(d);} })();
+document.getElementById("n-listed").textContent = TX.length;
+
+// featured on home
+(function(){
+  var f=document.getElementById("feat");
+  TX.slice(0,4).forEach(function(t){
+    var a=el("a","frow",'<span class="fd">'+t.label+'</span><span class="ft">'+esc(t.name)+'</span><span class="fx">'+esc(t.desc)+'</span><span class="ty">'+esc(t.sector)+'</span>');
+    a.href=t.url; a.target="_blank"; a.rel="noopener";
+    f.appendChild(a);
+  });
+})();
+
+// FAQ
+document.querySelectorAll("#faqlist .q button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var q=b.parentElement, o=q.classList.toggle("open"); b.setAttribute("aria-expanded",o); b.querySelector(".pm").textContent=o?"–":"+";
+  });
+});
+
+// contact blocks
+function contactButtons(box){
+  if(CONTACT.email){ var a=el("a","btn",'<span class="ar">&rarr;</span><span class="roll"><span>Email me</span><span>Email me</span></span>'); a.href="mailto:"+CONTACT.email; box.appendChild(a); }
+  if(CONTACT.linkedin){ var l=el("a","btn",'<span class="ar">&nearr;</span><span class="roll"><span>LinkedIn</span><span>LinkedIn</span></span>'); l.href=CONTACT.linkedin; l.target="_blank"; l.rel="noopener"; box.appendChild(l); }
+  if(!box.children.length) box.style.display="none";
+}
+contactButtons(document.getElementById("ctaacts"));
+contactButtons(document.getElementById("ctaacts2"));
+contactButtons(document.getElementById("ctaacts3"));
+
+// hobbies. Add an image path to any hobby, or add photos to PHOTOS, and they appear.
+var HOBBIES = [
+  { t:"Football and basketball", d:"NFL on Sundays, NBA through the week. Go Charlotte.", img:"" },
+  { t:"Training", d:"Lifting for size plus HYROX-style classes a few times a week, with easy days to recover.", img:"" },
+  { t:"Holistic health", d:"Ayurveda-informed routines and a steady daily rhythm.", img:"" },
+  { t:"Filming life", d:"Documenting day-to-day life on video.", img:"" },
+  { t:"Spanish", d:"Learning the language in Madrid on a plan I set myself.", img:"" }
+];
+var PHOTOS = [];
+(function(){
+  var box=document.getElementById("hcards");
+  HOBBIES.forEach(function(h,i){
+    var c=el("article","hcard",(h.img?'<img src="'+h.img+'" alt="'+esc(h.t)+'" loading="lazy">':'')+'<div class="hb"><div class="hn">0'+(i+1)+'</div><h3>'+esc(h.t)+'</h3><p>'+esc(h.d)+'</p></div>');
+    box.appendChild(c);
+  });
+  if(PHOTOS.length){ var g=document.getElementById("gal"); PHOTOS.forEach(function(p){ var im=el("img"); im.src=p; im.alt=""; im.loading="lazy"; g.appendChild(im); }); document.getElementById("gallery").hidden=false; }
+})();
+(function(){
+  var f=document.getElementById("flinks");
+  if(CONTACT.email) f.appendChild(el("a",null,esc(CONTACT.email))).href="mailto:"+CONTACT.email;
+  if(CONTACT.linkedin){ var a=el("a",null,"LinkedIn"); a.href=CONTACT.linkedin; a.target="_blank"; a.rel="noopener"; f.appendChild(a); }
+})();
+
+// statement word reveal
+(function(){
+  var p=document.getElementById("statement-text"), words=p.textContent.split(" ");
+  p.innerHTML=words.map(function(w){ return '<span class="w">'+esc(w)+'</span>'; }).join(" ");
+  var spans=p.querySelectorAll(".w");
+  function upd(){
+    var r=p.getBoundingClientRect(), vh=window.innerHeight;
+    var prog=Math.min(1,Math.max(0,(vh*0.85-r.top)/(vh*0.55)));
+    var n=Math.round(prog*spans.length);
+    spans.forEach(function(s,i){ s.classList.toggle("on", i<n); });
+  }
+  window.addEventListener("scroll",upd,{passive:true}); window.addEventListener("resize",upd); upd();
+})();
+
+// timeline component
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function buildTimeline(root, entries, startAt){
+  root.innerHTML='<div class="tabs" role="tablist" aria-label="Years"></div><div class="stage"><div class="copy"></div><div class="photos" aria-live="polite"></div></div>';
+  var tabs=root.querySelector(".tabs"), copy=root.querySelector(".copy"), photos=root.querySelector(".photos");
+  entries.forEach(function(e,i){
+    var t=document.createElement("button"); t.className="tab"; t.type="button"; t.setAttribute("role","tab"); t.textContent=e.year;
+    t.addEventListener("click",function(){ select(i); }); tabs.appendChild(t);
+    var p=document.createElement("div"); p.className="panel"; p.setAttribute("role","tabpanel");
+    p.innerHTML='<div class="year">'+esc(e.year)+'</div><h3>'+esc(e.heading)+'</h3><dl class="tcard">'+e.items.map(function(it){
+      return '<div class="row"><dt>'+esc(it.month)+'</dt><dd>'+(it.name?'<strong class="nm">'+esc(it.name)+'</strong>':'')+esc(it.text)+(it.url?' <a class="rd" href="'+it.url+'" target="_blank" rel="noopener">Read article &nearr;</a>':'')+(it.mine?'<span class="mine">My role: '+esc(it.mine)+'</span>':'')+'</dd></div>';
+    }).join("")+'</dl>';
+    copy.appendChild(p);
+    var ph;
+    if(e.photo){ ph=new Image(); ph.src=e.photo; ph.alt=e.heading; ph.loading=i?"lazy":"eager"; ph.style.objectPosition=e.pos||"50% 22%"; }
+    else if(e.logos&&e.items.some(function(it){return it.deal;})){ ph=document.createElement("div"); ph.className="gfx lg";
+      ph.innerHTML='<div class="gy">'+esc(e.year)+'</div><div class="lgrid">'+e.items.filter(function(it){return it.deal;}).map(function(it){
+        return '<div class="lt">'+(it.logo?'<img src="'+it.logo+'" alt="'+esc(it.name)+' logo">':'<span>'+esc(it.name)+'</span>')+'</div>'; }).join("")+'</div>'; }
+    else { ph=document.createElement("div"); ph.className="gfx"+(e.soon?" soon":"");
+      ph.innerHTML='<div class="gy">'+esc(e.year)+'</div><ul>'+e.items.map(function(it){ return '<li>'+esc(it.name||it.text)+(it.month&&it.name?'<small>'+esc(it.month)+'</small>':'')+'</li>'; }).join("")+'</ul>'; }
+    ph.dataset.i=i; photos.appendChild(ph);
+  });
+  var current=-1;
+  function select(i,focus){
+    if(i===current) return; current=i;
+    [].forEach.call(tabs.children,function(t,k){ t.setAttribute("aria-selected",k===i); t.tabIndex=k===i?0:-1; });
+    [].forEach.call(copy.children,function(p,k){ p.classList.toggle("active",k===i); });
+    [].forEach.call(photos.children,function(m){ m.classList.toggle("active",+m.dataset.i===i); });
+    tabs.children[i].scrollIntoView({block:"nearest",inline:"center"});
+    if(focus) tabs.children[i].focus();
+  }
+  tabs.addEventListener("keydown",function(ev){
+    var n=entries.length, k={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:n-1}[ev.key];
+    if(k===undefined) return; ev.preventDefault(); select(Math.max(0,Math.min(n-1,k)),true);
+  });
+  select(startAt<0?entries.length+startAt:startAt);
+}
+
+// Logo files by deal id, e.g. LOGOS["kosports"]="img/logos/kosports.png". Missing ones show a name tile.
+var LOGOS={};
+// One timeline: career milestones plus deals, one tab per year
+(function(){
+  var years=[
+    {year:"2020",heading:"Cornell to Citi",photo:"img/p2.jpg",pos:"50% 24%"},
+    {year:"2021",heading:"Citi, then Wasserman"},
+    {year:"2022",heading:"Learning the platform",photo:"img/about.jpg",pos:"50% 24%"},
+    {year:"2023",heading:"Manager, Hollywood and Europe"},
+    {year:"2024",heading:"Leading deals"},
+    {year:"2025",heading:"Senior Manager"},
+    {year:"2026",heading:"Creators, golf and IE"}
+  ];
+  // milestones: o = sort order inside the year (month number)
+  var MS=[
+    {y:"2020",o:5,month:"May",text:"Graduated cum laude from Cornell with a BS in Applied Economics and Management."},
+    {y:"2020",o:6.5,month:"June",text:"Joined the Financial Sponsors Group in investment banking at Citi, building the modeling and execution base."},
+    {y:"2021",o:9,month:"September",text:"Joined Wasserman as Senior Analyst, Corporate Strategy and M&A."},
+    {y:"2022",o:1,month:"All year",text:"Senior Analyst on the M&A team, supporting the year's transactions with models, diligence and process work."},
+    {y:"2023",o:1,month:"January",text:"Promoted to Manager, Corporate Strategy and M&A, and began leading deal workstreams."},
+    {y:"2025",o:1,month:"January",text:"Promoted to Senior Manager, pitching sellers on joining the company and working more on sourcing."},
+    {y:"2026",o:9,month:"September",text:"Started a Master in Computer Science at IE University in Madrid."}
+  ];
+  var entries=years.map(function(y){
+    var rows=MS.filter(function(m){ return m.y===y.year; }).map(function(m){ return {o:m.o,month:m.month,text:m.text}; })
+      .concat(TX.filter(function(t){ return t.date.slice(0,4)===y.year; }).map(function(t){
+        return {o:+t.date.slice(5,7)+.5,month:MONTHS[+t.date.slice(5,7)-1],name:t.name,text:t.desc,url:t.url,mine:t.mine,logo:LOGOS[t.id],deal:true}; }))
+      .sort(function(a,b){ return a.o-b.o; });
+    return {year:y.year,heading:y.heading,items:rows,photo:y.photo,pos:y.pos,logos:true};
+  });
+  buildTimeline(document.getElementById("tl-tx"), entries, -1);
+})();
+
+// routing + menu
+var body=document.body;
+function setMenu(o){ body.classList.toggle("menu-open",o); document.getElementById("burger").setAttribute("aria-expanded",o); }
+document.getElementById("burger").addEventListener("click",function(){ setMenu(!body.classList.contains("menu-open")); });
+function show(route){
+  ["home","transactions","hobbies"].forEach(function(r){ document.getElementById("view-"+r).classList.toggle("show", r===route); });
+}
+function currentRoute(){ var h=location.hash.replace("#",""); return (h==="transactions"||h==="hobbies") ? h : "home"; }
+window.addEventListener("hashchange",function(){ show(currentRoute()); window.scrollTo(0,0); });
+document.querySelectorAll("[data-route]").forEach(function(a){
+  a.addEventListener("click",function(e){
+    var r=a.getAttribute("data-route"), sc=a.getAttribute("data-scroll");
+    setMenu(false);
+    if(r==="home"){
+      e.preventDefault();
+      if(location.hash!=="#home"){ try{ history.replaceState(null,"","#home"); }catch(x){} }
+      show("home");
+      if(sc){ setTimeout(function(){ var t=document.getElementById(sc); if(t) t.scrollIntoView(); },0); } else window.scrollTo(0,0);
+    }
+  });
+});
+show(currentRoute());
+</script>
+</body>
+</html>
