@@ -6,7 +6,7 @@
 <title>Apolinaire Brown</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Inter:opsz,wght@14..32,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Brandigo-style editorial rhythm. Black and light sections alternate, serif hero, tight grotesk headings, slash nav. */
 :root {
@@ -25,7 +25,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--black); color: var(--white); font-family: var(--body); font-weight: 500; font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--body); font-weight: 500; font-size: 16px; line-height: 1.4; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 button { font-family: inherit; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
@@ -159,7 +159,7 @@ h2 .dim { color: #888; }
 .tlv .tcard { background: var(--card); border-radius: 20px; padding: 28px; margin: 28px 0 0; display: grid; gap: 22px; }
 .tlv .row { display: grid; grid-template-columns: 96px 1fr; gap: 16px; }
 .tlv .row dt { font-size: 14px; color: #9a9a9a; }
-.tlv .row dd { margin: 0; line-height: 1.5; color: #d6d6d6; }
+.tlv .row dd { margin: 0; line-height: 1.4; color: #d6d6d6; }
 .tlv .row dd strong { color: #fff; font-weight: 600; }
 .tlv .row dd .nm { display: block; margin-bottom: 2px; }
 .tlv .rd { display: inline-block; margin-left: 4px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); white-space: nowrap; }
@@ -218,7 +218,7 @@ footer { background: var(--black); color: #fff; border-top: 1px solid var(--line
 html { scroll-behavior: smooth; }
 #work, #contact, #top { scroll-margin-top: 0; }
 .csign { text-align: center; margin-top: 96px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.cname { font-family: var(--head); font-size: 22px; letter-spacing: -.01em; }
+.cname { font-family: var(--head); font-weight: 500; font-size: 22px; letter-spacing: -.04em; }
 .clinks { display: flex; align-items: flex-start; gap: 12px; }
 .clinks .li { width: 44px; height: 44px; background: #fff; color: #000; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; transition: background .2s; }
 .clinks .li:hover { background: var(--pink); color: #fff; }
@@ -227,7 +227,7 @@ html { scroll-behavior: smooth; }
 .cgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; border-top: 1px solid #111; padding-top: 48px; align-items: start; }
 .cleft h2 { max-width: 8ch; }
 .cintro { color: var(--muted); margin: 24px 0 0; max-width: 300px; }
-.cf label, .cf legend { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #111; padding: 0; margin: 0 0 28px; }
+.cf label, .cf legend { display: block; font-size: 12px; line-height: 1.4; font-weight: 600; letter-spacing: 0; color: #111; padding: 0; margin: 0 0 28px; }
 .cf .opt { color: #888; font-weight: 500; letter-spacing: 0; text-transform: none; margin-left: 6px; }
 .cf .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .cf input[type=text], .cf input[type=email], .cf input[type=tel], .cf textarea { display: block; width: 100%; margin-top: 10px; padding: 0 14px; height: 52px; font: inherit; font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; background: #fff; border: 1px solid #111; border-radius: 0; color: #111; }
