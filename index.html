@@ -72,8 +72,13 @@ button { font-family: inherit; }
 .hero .inner { position: relative; padding-bottom: 96px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .hero .sub { margin: 18px 0 28px; font-size: 18px; color: #ddd; }
 .hero .strips { -webkit-mask-image: linear-gradient(transparent 55%, #000 92%); mask-image: linear-gradient(transparent 55%, #000 92%); }
-.hero .photo { background-size: min(100%, 1364px) auto; background-repeat: no-repeat; background-position: 50% 18%; opacity: 0; transition: opacity .6s; }
-@media (min-width: 1365px) { .hero .photo { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); } }
+.hero .photo { background-size: min(100%, 1600px) auto; background-repeat: no-repeat; background-position: 50% 18%; opacity: 0; transition: opacity .6s; }
+.hero .fill { display: none; filter: blur(46px) saturate(1.1); transform: scale(1.15); background-size: cover; background-position: 50% 30%; opacity: 0; transition: opacity .6s; }
+.hero .fill.on { opacity: 1; }
+@media (min-width: 1601px) {
+  .hero .fill { display: block; }
+  .hero .photo { -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 800px), #000 calc(50% - 560px), #000 calc(50% + 560px), transparent calc(50% + 800px)); mask-image: linear-gradient(90deg, transparent calc(50% - 800px), #000 calc(50% - 560px), #000 calc(50% + 560px), transparent calc(50% + 800px)); }
+}
 @media (max-width: 800px) { .hero .photo { background-size: cover; } }
 .about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
 .portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray-bg); }
@@ -291,6 +296,7 @@ html { scroll-behavior: smooth; }
 <main id="top">
   <section class="hero">
     <div class="bg"></div>
+    <div class="bg fill" id="photofill" aria-hidden="true"></div>
     <div class="bg photo" id="photo" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="strips" aria-hidden="true"></div>
@@ -394,7 +400,7 @@ function el(t, c, h){ var e=document.createElement(t); if(c) e.className=c; if(h
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
 // hero portrait: shows portrait.jpg if the file is published beside this page
-(function(){ var im=new Image(); im.onload=function(){ var p=document.getElementById("photo"); p.style.backgroundImage='url("img/hero.jpg")'; p.classList.add("on"); }; im.src="img/hero.jpg"; })();
+(function(){ var im=new Image(); im.onload=function(){ var p=document.getElementById("photo"); p.style.backgroundImage='url("img/hero.jpg")'; p.classList.add("on"); var f=document.getElementById("photofill"); f.style.backgroundImage='url("img/hero.jpg")'; f.classList.add("on"); }; im.src="img/hero.jpg"; })();
 
 // hero blur strips
 (function(){ var s=document.querySelector(".strips"); for(var i=0;i<14;i++){ var d=document.createElement("i"); d.style.setProperty("--n", (i%5)+1); s.appendChild(d);} })();
