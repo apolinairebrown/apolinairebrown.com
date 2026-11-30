@@ -332,6 +332,7 @@ html { scroll-behavior: smooth; }
             <div class="chks">
               <label class="chk"><input type="checkbox" name="int" value="Opportunities"> Opportunities</label>
               <label class="chk"><input type="checkbox" name="int" value="Collaboration"> Collaboration</label>
+              <label class="chk"><input type="checkbox" name="int" value="Speaking engagements"> Speaking engagements</label>
               <label class="chk"><input type="checkbox" name="int" value="Other"> Other</label>
             </div>
           </fieldset>
@@ -496,7 +497,16 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListene
     err.hidden=true;
     var ints=[].map.call(f.querySelectorAll('input[name="int"]:checked'),function(c){return c.value;}).join(", ");
     var bodyTxt="Name: "+n+"\nEmail: "+em+(ph?"\nPhone: "+ph:"")+(ints?"\nInterested in: "+ints:"")+"\n\n"+d;
-    window.location.href="mailto:"+CONTACT.to.join("@")+"?subject="+encodeURIComponent("Website inquiry from "+n)+"&body="+encodeURIComponent(bodyTxt);
+    var btn=f.querySelector('button[type="submit"]'), to=CONTACT.to.join("@");
+    function fallback(){ window.location.href="mailto:"+to+"?subject="+encodeURIComponent("Website inquiry from "+n)+"&body="+encodeURIComponent(bodyTxt); }
+    function ok(){ f.reset(); err.hidden=false; err.style.color="#111"; err.textContent="Thanks, your message was sent. I will get back to you soon."; if(btn) btn.disabled=false; }
+    if(btn) btn.disabled=true; err.style.color="";
+    var fd=new FormData(); fd.append("name",n); fd.append("email",em); fd.append("phone",ph); fd.append("interested_in",ints); fd.append("message",d);
+    fd.append("_subject","Website inquiry from "+n); fd.append("_replyto",em); fd.append("_captcha","false"); fd.append("_template","table");
+    fetch("https://formsubmit.co/ajax/"+to,{method:"POST",headers:{Accept:"application/json"},body:fd})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j&&(j.success==="true"||j.success===true)) ok(); else throw new Error("fail"); })
+      .catch(function(){ if(btn) btn.disabled=false; fallback(); });
   });
 })();
 </script>
